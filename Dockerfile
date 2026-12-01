@@ -25,9 +25,11 @@ RUN dotnet publish -a $TARGETARCH -c Release --no-restore -o /app \
 # Debian, not Alpine: ONNX Runtime ships no musl natives.
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 LABEL org.opencontainers.image.source="https://github.com/davidebriscese/unback" \
+      org.opencontainers.image.vendor="ProSoftwares" \
+      org.opencontainers.image.authors="ProSoftwares" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="Unback" \
-      org.opencontainers.image.description="Free, self-hostable background remover"
+      org.opencontainers.image.description="Free, self-hostable background remover by ProSoftwares"
 
 WORKDIR /app
 COPY --from=backend /app ./
